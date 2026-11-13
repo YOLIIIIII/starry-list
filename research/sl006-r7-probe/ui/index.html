@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><title>R7 独立日历</title
+  ><style>
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #f4efff;
+      color: #332644;
+      font: 15px system-ui;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    button,
+    input {
+      font: inherit;
+      padding: 9px;
+      margin: 5px;
+    }
+    input[type="text"] {
+      display: block;
+      box-sizing: border-box;
+      width: 97%;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .card {
+      background: #fffaf1;
+      padding: 15px;
+      border-radius: 16px;
+    }
+    pre {
+      font: 11px monospace;
+      white-space: pre-wrap;
+      max-height: 155px;
+      overflow: auto;
+    }
+    #error {
+      color: #9c2240;
+    }
+    small {
+      display: block;
+    }
+  </style>
+  <h1>R7 A · 真正的桌面 Child</h1>
+  <small>独立合成状态，无数据库；120秒回到普通窗口。</small>
+  <div class="card">
+    <p id="task">测试任务</p>
+    <input
+      id="text"
+      type="text"
+      aria-label="任务文本"
+      placeholder="请输入中文，验证真实 IME"
+    /><label><input id="done" type="checkbox" />已完成</label
+    ><button id="save">保存测试任务</button><span id="saved"></span>
+  </div>
+  <button id="enter">进入 Child 桌面</button
+  ><button id="normal">返回普通</button
+  ><button id="exit">退出</button>
+  <p id="error" role="alert"></p>
+  <pre id="state"></pre>
+  <script src="probe.js"></script>
+</html>

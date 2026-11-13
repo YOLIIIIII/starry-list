@@ -1,0 +1,1 @@
+{"productName":"SL006 R2 isolated probe","version":"0.1.0","identifier":"app.starrylist.research.r2","build":{"frontendDist":"ui"},"app":{"withGlobalTauri":true,"windows":[],"security":{"csp":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"}},"bundle":{"active":false,"icon":["../../src-tauri/icons/icon.ico"]}}

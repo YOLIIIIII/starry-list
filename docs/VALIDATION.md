@@ -1,5 +1,28 @@
 # V1.0 验证记录
 
+## 2026-11-13 SL-006-B1 正式实机验收收尾
+
+用户确认R8正式日历六项全部通过：Win+D驻留/第二次恢复、Alt+Tab隐藏、遮挡与点击不浮起、中文IME与任务编辑保存、普通模式恢复及正常关闭。**Accepted — Physical Acceptance Passed**；Win+D restoration blocker: **Resolved in R8 Child integration**。此为用户实体证据，不是本轮自动测试。宿主冻结WS_CHILD + SetParent，B2 Not Started。此前215/218与Explorer/DPI/显示器/1412风险未关闭，不标发布验证全通过。入口及边界见 [VERIFICATION](VERIFICATION.md)、[收尾/提交准备](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。本轮仅文档与静态代码审查，未重跑实体测试或构建。下文按日期保留历史。
+
+## SL-006-B1-R8 正式Child集成（2026-11-07）
+
+R7六项原型实机已获用户通过，正式R8仍 **Integrated / Pending Physical Acceptance**。旧R3与R2–R7源码/报告保留；新正式模块复用Child结构，不使用Owner/bottom，不改SQL/schema/备份/任务业务或日历美术。独立ID/profile/temp DB的正式React smoke `.cache/sl006-r8-smoke-1794062845228` **12组通过**：同WebView草稿、真实UI及SQLite保存、三种外观、Parent/Owner/样式/区域、4轮切换及12快速IPC、失败回滚、置顶互斥、插件/单实例、失效重建、**121340ms**实际安全回退、普通关闭和重启。后续R8短测含真实置顶偏好/PowerShell Recover及DPI数值门禁，11组通过（最终目录3594009）。修复数据库注册前创建lifeline的重入竞态、普通关闭被lifeline保活及额外区域误拒绝。
+
+最终构建 `.cache/sl006-r8-smoke-1794064992315` **12组通过**，新增3次真实置顶偏好往返/原生与框架双回读、完整120502ms回退。收尾发现并修复普通层级恢复失配，保留失败原件；普通模式一次同步自身Z-band，不用于Child、不循环、不激活。Rust **37/37**、fmt、Clippy -D warnings、release check通过。
+
+TypeScript/全仓ESLint/生产Vite构建通过；生命周期5/5；全量Vitest **215/218，3项5000ms超时**（两外观交互和backup最大条目）；backup独立14/14、最大条目723ms。迁移前抽查已复现外观超时；原App业务/测试未改，未删除/扩大超时。完整分类、日志和风险见 [R8交付记录](research/SL-006-B1-R8-CHILD-INTEGRATION.md)。1412退出警告仍在；实体双Win+D/Alt+Tab/点击/中文IME必须由用户在正式日历一次集中确认。无commit/push/安装包/发布/B2。
+
+## SL-006-B1-R7 独立Child宿主（2026-11-07）
+
+仅新增独立crate/测试UI/开发恢复及烟测脚本。正式R3/R2及旧修改冻结。研究Rainmeter公开机制与许可、按微软API独立实现，真实Parent替代顶层Owner，不用alwaysOnBottom/NOACTIVATE。Rust build/fmt/Clippy与7/7测试通过；最终烟测 `.cache/sl006-r7-smoke-1794059269881` **10组通过**，含原生Child/Parent/Owner、三次转换、12次快速IPC、真实SetParent后故障回滚、Shell属性不变、WebView2内容/按钮编辑、独立Recover、附着HWND销毁后普通重建、120715ms观测回退、5个自有HWND退出清理。默认启动/Recover脚本与重启normal/空内存模型通过。WebView2通知HRESULT为Ok；1412类注销警告仍在，不声称修复。实体双Win+D、Alt+Tab、点击层级和中文IME等待一次集中验收，不以CDP代替。详见 [R7实现记录](research/SL-006-B1-R7-SOLUTION-SPIKE.md)。无提交/推送/打包发布/B2。
+
+额外前端回归：TypeScript/ESLint及独立Vite生产构建通过；全量首轮208/216，App 7项及材质hook 1项超时；单worker复跑206/216，App 10项5000ms超时、材质此轮通过。未改正式测试/配置、未放宽超时，不记全绿；完整日志及独立构建结果见R7报告。原生候选结构通过与全仓前端未全绿分别记录。最终格式/PowerShell语法/链接/diff及8项保护文件SHA核对通过。
+
+## SL-006-B1-R6 最小差异诊断（2026-11-07）
+
+直接重放最新A/C原件及目标源：A捕获1按下/1释放、无有效双键对，后续两辅助窗恢复false/1；用户确认正常但不升级仪器验收。C捕获2/2，1组desktop valid=true、acceptanceEligible=true、restored=false，两辅助窗仍true/2。原件不改；目标前台与辅助窗前台差异尚无因果证据。新增只读审计及3项纯数据夹具，复用R5有效性规则；全仓Lint、源日志关联、格式/链接/diff与正式/R2哈希核对见 [R6报告](research/SL-006-B1-R6-MINIMAL-DIFFERENCE.md)。没有新实体快捷键或物理点击验收，无正式Rust/前端改动，不重复编译业务软件。继续Development / In Review — Win+D恢复阻断；无提交/推送/发布/B2。
+
+
 ## SL-023-A / 专注补水维护
 
 2026-10-31，起始main `d17691e`、工作区干净、fetch后与origin/main一致。本轮正式代码只修WaterCard布局判定；星河仅独立原型，不接正式导航/数据层。详细比较、阈值、量化表及边界见 [评审报告](research/SL-023-A-GALAXY-PROTOTYPES.md)。
@@ -1000,3 +1023,39 @@ npm run test:release
 构建中的 Zod `@__PURE__` 注释提示来自上游依赖，Rollup 已移除该注释；不影响构建成功。没有伪称完成物理交互或未执行的安装测试。
 
 2026-10-31 CI复核续记：仅将旧SL-020用例的延迟写入release包进await act，等待状态与副作用完成；全部原断言/默认超时保留。专项连续3次通过，默认全量再次 **210/210**，TypeScript/ESLint通过。后续提交只含这一测试同步与交付文档，无产品源码变化，因此安装包/原生验证保持有效、SHA256不变；最终CI按交付报告对应SHA核实。
+
+## SL-006-B1（2026-11-06）
+
+默认关闭的 Windows debug 宿主受控集成，父项/B1 **Development / In Review**；A 历史结论 C 保留。29 项 Rust 测试、fmt、Clippy、debug no-bundle 构建、release check 通过；真实 WebView2 隔离验证通过故障回滚、重复切换/区域回读清理、置顶互斥、外部恢复、120 秒回退、关闭重启普通及无开关拒绝进入。TypeScript/Lint/前端构建通过；默认5秒超时两轮各212/213，最终单worker/15秒超时213/213通过，未改断言。超时重跑与最终结果详见 [B1 完整记录](research/SL-006-B1-DESKTOP-HOST.md)。
+
+真实 Win+D、Alt+Tab、IME、正式日历全交互、Shell/DPI/多显示器仍待验收；区域底层已接入，不等于透明日历命中完成。没有触碰真实用户数据库、提交、push、安装包或发布；既有 1412 退出日志未定位。开发启动与无需点击窗口的 Recover 入口见 B1 记录。
+
+
+## SL-006-B1-R1（2026-11-06）
+
+用户 Win+D 收起、Alt+Tab 仍出现，返回普通可用；B1 为 **Development / In Review — 实机验收失败，修复后待复验**。R1 修复进入身份转换时序和重复 prepare 覆盖，新增主 HWND 原始属性/生命周期/延迟诊断及失配回滚。216 项前端、29 项 Rust、TypeScript/Lint/前端构建、fmt/Clippy/debug 编译/release check 通过。真实 Windows 隔离回归及已证实/待确认根因见 [R1 记录](research/SL-006-B1-R1-DESKTOP-HOST.md)。Win+D/Alt+Tab 没有新的通过结论；120 秒和外部 Recover 保留，无 B2、数据库/业务/视觉改动，无提交/推送/安装包/发布。
+
+
+## SL-006-B1-R2（2026-11-07）
+
+用户确认日历 Win+D 留存/Alt+Tab 隐藏；无点击及点击两次 Win+D 仍无法恢复其他软件，且激活上浮。状态 **Development / In Review — Z-order 与 Win+D 恢复存在阻断缺陷**。新增独立 App ID 三窗口诊断与 7 变体逐轮测量；R1 模块等变体 API 激活确实越过两辅助窗，bottom 保持顺序但前台/输入未认证。两次真实 Win+D、物理点击、IME/精确原型新回合均未验证；没有合格方案移植。新增 crate 编译、fmt、2 原生测试、Clippy 通过；首次独立 UI 脚本 Lint global 声明错误后局部修正。1412 退出错误再次捕获，未定位。完整矩阵、证据、边界及恢复见 [R2 报告](research/SL-006-B1-R2-RESTORE-ZORDER.md)。不改正式业务/数据/视觉、不发布、不提交推送。
+
+
+## SL-006-B1-R3（2026-11-07）
+
+用户已在实机确认 R2 bottom 六项行为通过并正式授权移植。R3 按原型实际 Owner/MIN/bottom/show/TOOL 顺序，返回先解除 bottom，不叠加 R1 skip-taskbar。首轮独立数据目录的真实主窗验证通过 repeated show/focus 保持在两自有辅助窗之后，恢复普通后主窗可以升到辅助窗前且位置尺寸不变，以及故障回滚、并发重复转换、置顶互斥、外部恢复和重启。完整构建、前端/Rust 和 120 秒检查结果及边界见 [R3 开发记录](research/SL-006-B1-R3-BOTTOM-INTEGRATION.md)。状态 Development / In Review — 等待 B1-R3 正式日历实机验收；实际任务点击、双 Win+D、Alt+Tab、中文 IME 等不以 API/DOM 测试代替。无数据库/备份/业务/美术变动，无提交/push/安装包/发布，不进入 B2。
+
+
+## SL-006-B1-R4（2026-11-07）
+
+新观察器 C# 编译、真实三窗口无按键采样设施检查、汇总夹具测试及新合成 crate 编译/Clippy/2 原生测试通过。实体键阶段数为0，不将设施/API/夹具当作双 Win+D 或 Win+Shift+M 通过。第二次后辅助窗是否仍最小化仍未知；用户现象、生命周期审计、四组手工入口与限制详见 [R4 诊断](research/SL-006-B1-R4-PASSIVE-RESTORE-DIAGNOSIS.md)。正式源码和成功 R2 不变，原有 Recover 保留，无真实数据库访问/正式重建/提交推送/发布/B2。状态 Development / In Review — Win+D 恢复阻断。
+
+
+## SL-006-B1-R5（2026-11-07）
+
+读取两组实际 R4 键后辅助窗仍 IsIconic=true/showCmd=2、Win+Shift+M后false/1；退出后延迟时长尚未量到。新B隔离无键回合观察133082ms/134样本，没有手动退出后旧超时恢复；不代表实体Win+D正常。新增R5时间轴GUI设施验证单调计时、host/target源日志合并、无实体键保持未知；新crate编译/Clippy/2原生测试及汇总夹具检查通过。完整D自动超时及后续检查结果见 [R5 报告](research/SL-006-B1-R5-DELAYED-RESTORE.md)。正式源码/成功R2未改，不重建正式程序、不接触用户数据库/提交推送发布/B2；状态 Development / In Review — Win+D 延迟恢复阻断。
+
+
+### R5 最新 C 组采集完整性审计
+
+原始ed5d…回合查明ARM成功、desktop两次组合按下但首个pending被覆盖；旧累计奇偶将desktop/normal跨两分钟错配。修复仅涉及R5观察器独立释放/延迟采样sequence关联、汇总分模式/间隔/完整性及正常基线检查，隔离目标新增IPC origin。重放原件后desktop有效0、normal完整关联1但基线不合格，均不能作为desktop验收；未发现成功恢复对。原始日志/正式R3/R2保持不变。夹具、编译/Clippy、GUI无键设施等见 [审计报告](research/SL-006-B1-R5-COLLECTION-AUDIT.md)。无提交/push/B2。

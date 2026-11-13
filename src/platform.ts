@@ -70,14 +70,15 @@ export const repository: Repository = {
 };
 export async function prepareWindow(alwaysOnTop: boolean) {
   if (!isTauri()) return;
+  const gate = await invoke<{ shouldPrepare: boolean }>("window_host", {
+    action: "prepare",
+  });
+  if (!gate.shouldPrepare) return;
   const win = getCurrentWindow();
   try {
-    await invoke("plugin:window-state|restore_state", {
-      label: "main",
-      flags: 7,
-    });
+    await invoke("window_host", { action: "restore-window-state" });
     if (await win.isMaximized()) {
-      await win.setAlwaysOnTop(alwaysOnTop);
+      await setTop(alwaysOnTop);
       return;
     }
     const [monitors, pos, size, inner] = await Promise.all([
@@ -104,9 +105,10 @@ export async function prepareWindow(alwaysOnTop: boolean) {
       );
     if (bounds.x !== pos.x || bounds.y !== pos.y)
       await win.setPosition(new PhysicalPosition(bounds.x, bounds.y));
-    await win.setAlwaysOnTop(alwaysOnTop);
+    await setTop(alwaysOnTop);
   } finally {
-    await win.show();
+    await invoke("window_host", { action: "show" });
+    await invoke("window_host", { action: "ready" });
   }
 }
 export const nativeTransparency = () =>
@@ -154,12 +156,13 @@ export function applyFrost(enabled: boolean): Promise<boolean> {
 }
 export async function windowAction(action: "minimize" | "close" | "resize") {
   if (!isTauri()) return;
+  await invoke("window_host", { action: "ordinary-operation" });
   const win = getCurrentWindow();
   if (action === "resize") await win.startResizeDragging("SouthEast");
   else await win[action]();
 }
 export async function setTop(value: boolean) {
-  if (isTauri()) await getCurrentWindow().setAlwaysOnTop(value);
+  if (isTauri()) await invoke("window_host", { action: "top", top: value });
 }
 export type ResizeDirection =
   | "North"
@@ -171,5 +174,8 @@ export type ResizeDirection =
   | "West"
   | "NorthWest";
 export async function resizeWindow(direction: ResizeDirection) {
-  if (isTauri()) await getCurrentWindow().startResizeDragging(direction);
+  if (isTauri()) {
+    await invoke("window_host", { action: "ordinary-operation" });
+    await getCurrentWindow().startResizeDragging(direction);
+  }
 }

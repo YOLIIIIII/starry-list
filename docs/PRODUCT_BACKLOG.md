@@ -33,6 +33,8 @@
 
 ## 当前总表
 
+2026-11-13：SL-006-B1 **Accepted — Physical Acceptance Passed**；正式R8六项用户验收通过，Win+D恢复阻断Resolved in R8 Child integration。父项仍In Review，B2 Not Started，非发布完成。收尾与遗留测试见 [记录](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。
+
 2026-10-31本轮：SL-022-A/B及父项按用户安装正面确认和既有逐项证据Done；SL-024-E主体正面、专注空间维护In Review，父项仍In Review，A/B/C/D Done。SL-023-A隔离原型In Review（Design），父项Idea/Design；SL-006 Research。历史记录保留。
 
 2026-10-31：SL-022-A功能正面、视觉待精修，B及父项In Review；SL-024-D按用户真实导入导出反馈和既有证据Done，E及父项In Review；A/B/C、SL-020保持Done，SL-023 Idea/Design，SL-006 Research。
@@ -50,7 +52,7 @@
 | [SL-003](#sl-003) | 透明窗口视觉体系             | P1     | In Review | 高 / 高 / 高       | 中             | 中高 |
 | [SL-004](#sl-004) | 默认字号和全局字号设置       | P1     | In Review | 高 / 高 / 高       | 中             | 中   |
 | [SL-005](#sl-005) | 顶部非主体空间               | P2     | In Review | 中 / 高 / 高       | 小             | 中   |
-| [SL-006](#sl-006) | Windows 桌面驻留模式         | P1     | Research  | 高 / 高 / 高       | 待评估         | 高   |
+| [SL-006](#sl-006) | Windows 桌面驻留模式         | P1     | In Review  | 高 / 高 / 高       | 待评估         | 高   |
 | [SL-007](#sl-007) | 接下来七天 / 本周切换        | P2     | Done | 中 / 高 / 中       | 中             | 中   |
 | [SL-008](#sl-008) | 日期切换流畅度               | P2     | Backlog   | 中 / 高 / 高       | 待评估         | 中   |
 | [SL-009](#sl-009) | 桌面位置锁定                 | P3     | Backlog   | 中 / 中 / 中       | 待评估         | 中   |
@@ -70,7 +72,7 @@
 | [SL-023](#sl-023) | 星河与星轨成长页面           | P2     | Idea      | 中 / 中 / 高       | 待评估         | 中高 |
 | [SL-024](#sl-024) | 可选每日饮水记录模块 | P2 | In Review | 中 / 高 / 中 | 中 | 中 |
 
-SL-001 / SL-002 保留用户建议的 P0：它们是本轮体验验收重点，已有实现不降低尚未关闭的验收缺口。SL-006 的 P1 表示产品重要性，不代表已有可行方案或应立即开发。SL-010 至 SL-018 的排序为初评，并非版本承诺。
+SL-001 / SL-002 保留用户建议的 P0：它们是本轮体验验收重点，已有实现不降低尚未关闭的验收缺口。SL-006 的 P1 表示产品重要性；B1 Child宿主已验收，B2及产品开放仍需单独授权。SL-010 至 SL-018 的排序为初评，并非版本承诺。
 
 历史记录：2026-10-16 UX2.2 获准实现 SL-002 失焦自动新增、SL-019 撤销提示计时及 SL-021 行内标题编辑；均保留 In Review 待最终体验。SL-004-A 的 14px 方案不变，SL-004 父需求未完成。SL-022 / SL-023 仅登记规划，无实现代码。
 
@@ -240,7 +242,7 @@ UX3.1 历史状态（2026-10-23）：用户已安装 UX3.0.4，确认三种外�
 - 推荐实现方向：A. 技术研究与可行性原型；B. 研究报告经用户确认后，才安排正式实现。保留普通窗口与置顶模式作可靠回退；不得未经验证采用 Explorer Hack。
 - 优先级：P1；预计工作量：待评估；技术风险：高，窗口层级、Shell 生命周期、焦点、输入、透明渲染及系统更新兼容性。
 - 前置依赖：研究设备/测试矩阵和用户对限制的接受；B 依赖 A 的结论与明确确认。需要用户确认：候选方案、降级行为和是否进入正式实现。
-- 当前状态：**Research（2026-10-26，用户正式授权 SL-006-A）**；A 的隔离研究已完成，独立最小原型与正式程序隔离，报告见 [Windows 桌面驻留研究](research/SL-006-WINDOWS-DESKTOP-RESIDENCY.md)。A 已完成隔离研究，用户确认采用结论 C、暂停正式实现；原有验证缺口按报告保留；B 未授权，不接入主窗口、不打正式包、不发布，父项不标 Done。
+- 当前状态：**Development / In Review（2026-11-13）**；B1 **Accepted — Physical Acceptance Passed**，用户确认R8正式日历六项全部通过；**Win+D restoration blocker: Resolved in R8 Child integration**。正式开发宿主为WS_CHILD + SetParent，默认关闭、仅Windows debug + 显式开关 + 绝对测试目录可进入，120秒/Recover保留。**B2: Not Started**；父项的动态命中、产品化及发布/兼容矩阵未完成，未宣称SL-006整体Done或发布。A结论C及R2–R7历史不改写。见 [收尾记录](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。
 - 验收标准 A：提交候选方案对照、风险、限制、推荐方式及失败回退；研究 Tauri 2 窗口能力、Win32 HWND_BOTTOM / SetWindowPos 的局限、点击后重新上浮、Progman / WorkerW 嵌入、Win+D、Explorer 重启、多显示器/混合 DPI、焦点/文本输入、Windows 10/11、系统更新与透明窗口兼容性。每项记录实测通过、失败或未验证，不能用推测代替结论。
 - 验收标准 B：获准方案在上述矩阵达到已约定目标，三模式可切换并持久化，任务/编辑/窗口操作正常，无抢焦点或全屏干扰；Explorer 异常或不支持环境可恢复普通窗口；限制向用户明确说明并验收。若 A 不可行，记录原因后改为 Blocked 或 Won't Do，不伪称完成。
 - 相关 Commit / PR / Issue：隔离研究源码、实测证据与报告已提交并 Push：[`0065d1a`](https://github.com/YOLIIIIII/starry-list/commit/0065d1abd144c159fb89568a93c903bd94a9bb5c)。无 SL-006-B 实现提交，PR / Issue 未创建；不是正式发布。
@@ -254,6 +256,44 @@ UX3.1 历史状态（2026-10-23）：用户已安装 UX3.0.4，确认三种外�
 - 目标/实现：独立研究 crate / App ID / profile、无 SQLite；对照 Rust / JS bottom 与单次 HWND_BOTTOM，保留普通窗口恢复、超时与精确子进程退出。完整验收沿用父项 A。
 - 状态：**Research**；本轮报告与安全可复现代码已形成，结论 **C：暂不推荐实现当前完整驻留目标**。Win+D 实际失败；其余通过、部分满足与未验证逐项记录，缺少隔离 Shell / Win10 / 混合 DPI 等证据，不伪称已覆盖全部设备。
 - 后续：2026-10-26 用户确认结论 C，暂停 SL-006-B 正式实现；保留 Research 与全部需求/研究历史。本轮转入 SL-007，不修改或集成研究原型；[完整报告](research/SL-006-WINDOWS-DESKTOP-RESIDENCY.md) 保留。
+
+#### SL-006-B1
+
+**桌面宿主能力受控集成**
+
+- 来源/授权：2026-11-06 用户明确开发任务；后续独立 Owner 原型实测改变技术可行性判断，A 历史不覆盖。
+- 问题/目标：原Owner/bottom路线已被R7实机通过的Child路线替代；将真正Parent/Child关系安全集成正式日历，普通用户默认关闭，历史研究不覆盖。
+- 实现：独立desktop_child核心与desktop_host_child协调、串行转换/回滚/回读、开发面板、插件普通坐标保护、单实例恢复与120秒回退；保留原desktop_host历史文件，完整区域、不持久化模式。
+- 验收：debug 与开关门禁、正常/置顶/桌面互斥、失败回滚、重复切换、区域句柄清理与独立恢复可验证；真实 Win+D、Alt+Tab、中文输入、任务编辑及 Shell/DPI 矩阵由用户验收，不以 API 成功代替。
+- P1；工作量中；风险高（Shell Parent 生命周期、DPI/显示器、框架样式及WebView2退出）；依赖已验收R7与正式Windows环境复验。
+- 状态：**Accepted — Physical Acceptance Passed（2026-11-13，B1核心功能验收）**。用户确认正式R8六项通过，Win+D restoration blocker: Resolved in R8 Child integration。Child宿主冻结，前端三项超时与系统兼容/发布验证仍保留，不等于全部发布验证通过；详见 [收尾记录](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。
+- Commit / PR / Issue：本轮未创建；禁止 commit、push、安装包及发布；发布版本不填。
+
+
+B1-R1（2026-11-06，同一缺陷不新建 SL 编号）：用户实机 Win+D 仍收起、Alt+Tab 仍出现，返回普通可用。修复已显示主窗的 Owner/工具窗口进入时序、增加准备阶段一次性门禁、原生状态与失配回滚诊断。仍保留实机失败结论，不能以自动化状态回读替代重新验收；不进入 B2。来源、代码证据与恢复见 [R1 缺陷记录](research/SL-006-B1-R1-DESKTOP-HOST.md)。
+
+B1-R2（2026-11-07）：用户确认驻留与 Alt+Tab 隐藏已通过；连续两次 Win+D 在无点击/点击两组均无法恢复其他软件，点击日历又会上浮。两个缺陷分开保留，不归因于点击取消桌面状态。新建无数据库的独立三窗口诊断，7 变体完成原生初始化/API 激活测量；Win+D、物理点击与 IME 未安全认证，未找到同时满足七项门槛的候选，不修改正式宿主。见 [R2 记录](research/SL-006-B1-R2-RESTORE-ZORDER.md)。
+
+B1-R3（2026-11-07）：用户确认 R2 `-Case bottom` 日历留存、第二次 Win+D 恢复其他软件、Alt+Tab 隐藏、自然遮挡、点击不越过前方普通窗、按钮/键盘/中文 IME 均通过，明确授权最小开发。严格复用其实际 Owner=Progman、禁最小化、Tauri alwaysOnBottom（show 前）、show 后 TOOL/清 APP 的组合，退出先解除 bottom；不带入旧 R1 的 skip-taskbar 叠加。正式日历完整区域、默认关闭、debug 开关、独立 Recover、120 秒回退与不持久化保持。验收以正式日历重新体验为准，不 Done，不进入 B2。详见 [R3 记录](research/SL-006-B1-R3-BOTTOM-INTEGRATION.md)。
+
+B1-R4（2026-11-07）：R3 第一次留存，第二次不恢复，Win+Shift+M 可恢复；普通模式双 Win+D 正常，Alt+Tab/底层/IME/任务编辑通过。新增外部只读观察器与同辅助窗 A/B/C/D 新隔离入口，自动观察手工按键并采样四阶段，尚无实体键辅助窗读数，不认定 Shell/Owner/bottom/插件根因，不改正式实现。状态 Win+D 恢复阻断，见 [R4 诊断](research/SL-006-B1-R4-PASSIVE-RESTORE-DIAGNOSIS.md)。
+
+B1-R5（2026-11-07）：用户发现手动退出后异常仍短暂存在、稍后无需重启恢复；R4 两组日志真值已读取归一化。审计显示成功恢复清快照后 tick 不再执行旧超时，失败保留快照可重试；新增180秒统一时间轴、A/B/C/D隔离入口和干预标记。无键B路径已观察133082ms无残留超时，不能替代实体Win+D因果证据。见 [R5 延迟恢复调查](research/SL-006-B1-R5-DELAYED-RESTORE.md)。
+
+R5 采集审计续记：最新C组存在pending覆盖及旧汇总跨模式错配。仅修诊断设施，按原始按下/释放、实际模式和正常基线标注有效性；不把normal结果算desktop验收，状态仍Development / In Review — Win+D延迟恢复阻断。见 [采集审计](research/SL-006-B1-R5-COLLECTION-AUDIT.md)。
+
+B1-R6（2026-11-07）：最新C组已有valid/acceptanceEligible=true且restored=false的desktop对；最新A组用户确认恢复且日志采到恢复状态，但只捕获一次Win+D，不能算仪器双键通过。C首键前后均为目标前台，A首键前为辅助窗、后为Progman；尚无因果证明，当时建议首键前辅助窗前台对照，R3属性不变。新增只读回放和有效性夹具，不修改正式/R2实现，继续恢复阻断。见 [R6最小差异](research/SL-006-B1-R6-MINIMAL-DIFFERENCE.md)。
+
+B1-R7（2026-11-07，用户明确授权解决方案隔离开发）：实际阅读Rainmeter PR413/System.cpp及微软API，GPL实现只作机制研究、不复制。新增独立Tauri Child宿主候选A，以实际DefView/List类树和DPI匹配识别图标宿主，自己的WS_CHILD + SetParent取代R3顶层Owner/bottom。7项Rust测试、WebView2编辑、原生关系/样式/兄弟顺序、失败回滚、快速切换、外部恢复、销毁后普通重建、真实120秒回退及退出5个自有HWND清理通过；当时等待实体集中验收，后续用户六项全部确认通过，授权R8正式迁移。A未遇结构性阻断，不擅自改为分离编辑B；1412风险保留。见 [R7可运行候选与验收入口](research/SL-006-B1-R7-SOLUTION-SPIKE.md)。
+
+B1-R8（2026-11-07）：**Integrated / Pending Physical Acceptance**。已迁移正式主WebView，正常切换保留编辑草稿与React状态；不再编译R3 Owner/bottom为正式宿主。新模块处理Parent/样式/DPI、普通坐标保存和失效回退；修复lifeline创建早于数据库注册的重入竞态、普通关闭不退出及置顶恢复原生失配。最终正式日历12组完整烟测通过，含真实SQL保存、插件/单实例、失败回滚、3轮置顶往返、120502ms回退、关闭重启；Rust37/37、fmt/Clippy/release check通过。TypeScript/Lint/构建通过，前端全量215/218（三项5000ms超时，未记全绿），生命周期5/5、backup独立14/14；未改变测试门槛。旧研究、真实数据/Schema/备份/业务美术保留，不进入B2，不提交推送发布。唯一正式开发/Recover入口与最终集中验收见 [R8报告](research/SL-006-B1-R8-CHILD-INTEGRATION.md)。
+
+#### SL-006-B2 交接（Not Started）
+
+- 来源/目标：延续B1既定边界，仅设计布局到物理命中区域的映射；完整区域为默认降级，透明区域穿透不等于CSS alpha。
+- P1（沿用父项），工作量待评估，风险高（误裁按钮/恢复入口、DPI与弹层）；前置条件为冻结已验收R8基线、明确布局/缩放/圆角/菜单/抽屉/拖缩生命周期及可恢复验收标准，并获单独开发授权。
+- 接口边界：复用desktop_child的原生区域能力和desktop_host_child串行/回读/回滚；React提供几何，不能重选Owner/bottom宿主或改变SQLite/任务/备份语义。模式持久化、正式设置入口与备份兼容只属后续待设计事项，不自动纳入B2实现。
+- 验收建议：命中遮罩不裁真实交互，弹层/编辑/拖缩后可恢复；失配回完整区域；既有六项核心行为不得回归。设备矩阵按实际覆盖记录。未开发、未提交、未发布。
 
 ### SL-007
 
@@ -633,3 +673,16 @@ UX3.1 历史状态（2026-10-23）：用户已安装 UX3.0.4，确认三种外�
 2026-10-29 SL-024-A：本轮明确授权后实现喝水 MVP，SL-024 / A → In Review；仅手动目标与水杯，500mL 为重点但非唯一入口；SL-020 无新验收依据仍 In Review，无 Tag / Release。
 
 2026-10-30：SL-022-A 正式开发后 In Review；SL-022 父项 In Review；SL-023 仅概念初稿仍 Idea；SL-024-B/C Done，D/父项恢复待验收。
+
+
+## SL-006-B1 收尾验证遗留（2026-11-13）
+
+来源为R8默认配置全量215/218结果；与B1已验收核心行为分开管理。登记为原SL-003、SL-024-D下的三条独立验证缺陷，不重复新建SL编号，不把原已验收产品功能重开。三条均为Backlog（未修复）；P2、工作量待评估，风险为测试可靠性/发布证据缺口；依赖默认测试环境、并行/独立运行对照。建议不单独阻断默认关闭的B1开发提交，需维护者确认；不允许宣称全绿或跳过CI。后续验收须保持原断言/超时阈值，解释可复现触发条件并证明默认全量及独立运行稳定通过。
+
+| 归属 | 完整测试名称及功能 | 引入证据/处理 |
+| --- | --- | --- |
+| SL-003，验证缺陷1 | src/App.test.tsx > SL-003 背景设置 > 反复切换视图不重新请求原生材质、不累积主区或改变 surface；材质去重/视图切换 | 5000ms超时，R7有同类别；platform被模拟、不执行Child，相关业务/测试字节未改；不能证明是B1回归，也不能据此断言所有关联均排除。Backlog，独立排查 |
+| SL-003，验证缺陷2 | src/App.test.tsx > SL-003 背景设置 > 外观模式保存并重新加载，失败保留原模式和错误反馈；外观持久化/失败保护 | 5000ms超时，迁移前同组抽查已失败，迁移后仍复现；已有问题存在的直接证据，底层原因未定位。Backlog，独立排查 |
+| SL-024-D，验证缺陷 | src/backup.test.ts > SL-024-D backup protocol > accepts exact count limit and rejects excess without truncation；备份数量上限及拒绝超限 | 全量约7351ms超时，单独原配置14/14且本项723ms；业务/用例未改，无B1引入直接证据，未证明只是机器负载。Backlog，独立排查 |
+
+未删测/加超时。运行证据与风险归属见 [收尾](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)，原全量失败不被独立成功覆盖；本轮不开展这些缺陷的修复。

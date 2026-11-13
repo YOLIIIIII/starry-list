@@ -1,3 +1,4 @@
+import { DesktopHostDebug } from "./desktop-host-debug";
 import { SettingsCenter } from "./settings-center";
 import { WaterCard, WaterSettings } from "./water";
 import { useTaskDrag } from "./use-task-drag";
@@ -1094,6 +1095,7 @@ export default function App() {
           <div className="focus-composer">{quickInput(selected)}</div>
         </main>
       )}
+      <DesktopHostDebug />
       <footer className="app-footer">
         <span>
           <ShieldCheck size={12} />

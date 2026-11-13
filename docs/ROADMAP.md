@@ -1,6 +1,48 @@
 # Starry List 开发路线图
 
-维护者：yoli。更新日期：2026-10-31（Asia/Shanghai）。[需求池](PRODUCT_BACKLOG.md) 是详细需求与状态的唯一权威来源；本文件展示方向与推荐顺序，不是交付日期或开发授权。
+维护者：yoli。更新日期：2026-11-13（Asia/Shanghai）。[需求池](PRODUCT_BACKLOG.md) 是详细需求与状态的唯一权威来源；本文件展示方向与推荐顺序，不是交付日期或开发授权。
+
+## 2026-11-13 当前：SL-006-B1 正式实机验收通过
+
+**SL-006-B1: Accepted — Physical Acceptance Passed**。用户确认R8正式日历六项全部通过；**Win+D restoration blocker: Resolved in R8 Child integration**。正式开发宿主冻结为WS_CHILD + SetParent，R3 Owner/bottom仅留历史；开发门禁、120秒和外部Recover不解除。父项SL-006仍In Review；**B2: Not Started**。全量前端215/218和Explorer/DPI/显示器/1412发布风险仍未关闭；功能验收不等于发布验证。仅准备提交，未暂存、提交或推送。见 [收尾、提交清单与B2入口](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。
+
+前端验证遗留另挂SL-003两条、SL-024-D一条Backlog（P2，待评估），不重开B1宿主；未安排本轮修复，发布验证仍有缺口。详见 [逐项证据与验收条件](PRODUCT_BACKLOG.md#sl-006-b1-收尾验证遗留2026-11-13)。
+
+## 2026-11-07 历史：SL-006-B1-R8 正式Child集成
+
+用户确认R7原型六项实机通过，已授权并完成正式迁移。**SL-006-B1-R8 — Integrated / Pending Physical Acceptance**，父项/B1保持Development / In Review，不Done。保留同一主WebView及草稿、原业务/SQL/设置；独立Child核心与协调层替代正式Owner/bottom。12组正式隔离烟测（含真实保存、插件保护、120秒、关闭重启）通过；前端215/218有三项既有超时，不宣称全绿。默认关闭、Recover保留，只待一次正式日历实体验收，不提交推送发布或进入B2。[R8集成与唯一开发入口](research/SL-006-B1-R8-CHILD-INTEGRATION.md)。
+
+## 2026-11-07 历史：SL-006-B1-R7 独立解决方案
+
+独立Tauri/WebView2候选A已实现真正Shell Child关系，依据实际桌面类树及DPI校验附着；不复制Rainmeter GPL，不采用R3的Owner/bottom。7项Rust测试与10组结构/渲染/编辑/回滚/快速切换/恢复/120秒及退出清理检查通过。**Development / In Review — 正式R3恢复阻断保留，R7 A待一次集中实体验收**。不移植正式宿主、不提交推送发布、不进入B2。[R7实现和单次验收](research/SL-006-B1-R7-SOLUTION-SPIKE.md)。
+
+## 2026-11-07 历史：SL-006-B1-R6 最小差异定位
+
+最新合成C有有效desktop双键失败；A用户确认恢复、原始日志采到恢复，但缺第二次按键边界。前台角色与生命周期存在差异，未确立Owner/bottom/观察器根因；下一次仅保持R3组合、控制首键前辅助窗前台。新增只读审计和夹具，正式宿主不变，**Development / In Review — Win+D 恢复阻断**。不提交推送发布或进入B2。[R6证据与单一对照入口](research/SL-006-B1-R6-MINIMAL-DIFFERENCE.md)。
+
+## 2026-11-07 历史：SL-006-B1-R5 延迟恢复调查
+
+R4 已确认第二次 Win+D 后两自有辅助窗仍最小化；R3 手动退出后异常仍短暂存在，随后无需重启恢复。状态 **Development / In Review — Win+D 延迟恢复阻断**。审计超时/退出/异步路径，新增180秒统一被动时间轴和A/B/C/D隔离设施；没有确立实体键延迟根因，不修改正式宿主，不提交推送发布或进入B2。[R5 报告及最少步骤](research/SL-006-B1-R5-DELAYED-RESTORE.md)。
+
+## 2026-11-07 历史：SL-006-B1-R4 精准诊断
+
+R3 留存/Alt+Tab/底层/输入通过；无点击双 Win+D 第二次仍不能恢复，Win+Shift+M 能恢复，普通模式正常。**Development / In Review — Win+D 恢复阻断**。新增只读四阶段观察器和无业务生命周期对照，等待用户实体按键数据；尚无根因，不改正式实现、不进入 B2、不提交推送发布。[R4 工具和六问答案](research/SL-006-B1-R4-PASSIVE-RESTORE-DIAGNOSIS.md)。
+
+## 2026-11-07 历史：SL-006-B1-R3 bottom 移植
+
+用户实机确认 R2 bottom 六项行为通过并明确授权开发。复用原型实际 Progman Owner + 禁最小化 + Tauri bottom + show 后 TOOL/清 APP 组合，恢复先解除 bottom；默认关闭、debug 开关、完整区域、Recover 和 120 秒回退不变。父项/B1 **Development / In Review — 等待 B1-R3 正式日历实机验收**。R2 原始失败/未验证记录保留，不进入 B2，无提交推送/安装包/发布。[R3 开发与验证](research/SL-006-B1-R3-BOTTOM-INTEGRATION.md)。
+
+## 2026-11-07 历史：SL-006-B1-R2 阻断缺陷
+
+用户确认日历 Win+D 留存、Alt+Tab 隐藏，但无点击的两次 Win+D 也不能恢复其他软件，且点击会越过普通窗口。父项/B1 **Development / In Review — Z-order 与 Win+D 恢复存在阻断缺陷**。独立三窗口、7 变体完成有限 API 激活观察；真实快捷键/点击/IME 未认证，无合格方案移植，正式宿主与 Recover 保留，不进入 B2。[R2 矩阵与阻碍](research/SL-006-B1-R2-RESTORE-ZORDER.md)。
+
+## 2026-11-06 历史：SL-006-B1-R1 修复待复验
+
+用户实机报告 Win+D 仍收起、Alt+Tab 仍出现，返回普通正常。父项/B1 **Development / In Review — 实机验收失败**。R1 修复进入时序、阻止重复启动恢复覆盖模式，增加主 HWND 原生诊断与失配回滚；等待用户重新验收两项核心行为。120 秒回退与 Recover 保留，不进入 B2，无提交/push/安装包/发布。[R1 缺陷分析](research/SL-006-B1-R1-DESKTOP-HOST.md)。
+
+## 2026-11-06 历史：SL-006-B1 受控开发
+
+后续独立 Tauri/WebView2 Owner 原型获用户实测认可，用户明确授权 B1。父项及 B1 **Development / In Review**：默认关闭的 Windows debug 宿主、回滚/回读、完整区域接口与独立恢复入口；等待正式日历真实桌面验收。A 结论 C 保留历史；B2 动态命中区域、持久化与完整产品验收未完成。无 commit/push/安装包/发布。[B1 开发与验收入口](research/SL-006-B1-DESKTOP-HOST.md)。
 
 ## 2026-10-31 当前：SL-023-A隔离原型 / SL-024-E专注空间维护
 

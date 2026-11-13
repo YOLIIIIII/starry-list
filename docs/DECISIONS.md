@@ -237,3 +237,28 @@ V2覆盖显式显示版本、各类数量和饮水替换范围；空数组显示
 2026-10-31用户明确授权。原型放prototypes/galaxy，不被正式构建导入；仅本页合成数据和内存演示，无IPC/SQLite/store/持久化。推荐候选C不构成用户正式选定，不增加第三导航、奖励、迁移、完成时间或设置字段。空白日无星，未来日期单列，P/C只描述截至演示时点的任务归属日期，不设成就门槛。
 
 正式产品只修专注WaterCard空间判断：以当前宽度/字号下完整DOM实测高度扣除标题、日期条、任务标题、固定新增和边距，预留任务阅读空间；窄面板额外限制完整卡片占余量比例。离屏inert测量移除ID/URL引用，立即清理，不挂载第二数据组件；ResizeObserver/内容变化合并到rAF，摘要退出保留20px余量。现有水杯、Dialog、存取/草稿/撤销/排序和总览布局不变。阈值、实际量化和设备限制见本轮报告；版本/标识/SQLite v2/JSON V2/V1兼容不变。
+
+
+### SL-006-B1 补充决策（2026-11-06）
+
+用户明确授权后续原型机制的受控集成。桌面宿主仅编入 Windows debug，另需显式开发开关及独立测试目录；release 不包含实验 Win32 模块。普通窗口维持可最小化，运行时切换经 Tauri 禁最小化并回读；Owner 与工具样式仅改自身 HWND，工具样式在 show 后应用。模式不持久化、不迁移 always_on_top、不改变数据/备份协议。正式日历区域保持完整，原生区域测试与 B2 动态布局穿透分开。独立恢复参数及超时用于开发安全回退，不保证事件循环挂死可救援。保留 A 结论 C，父项/B1 In Review。见 [B1 记录](research/SL-006-B1-DESKTOP-HOST.md)。
+
+
+2026-11-06 B1-R1：用户 Win+D / Alt+Tab 实机验收失败，父项/B1 保持 Development / In Review — 实机验收失败。已显示主窗进入时先隐藏、建立 Owner 与 skip-taskbar 身份后 show，最后原生 TOOL/APP 回读；prepare 只允许首次恢复。状态由真实 HWND 属性计算，失配先记录再回滚，原生历史不被清理覆盖。新增日志和生命周期回归，不以属性测试代替两项实机复验，不进入 B2。见 [R1 缺陷分析](research/SL-006-B1-R1-DESKTOP-HOST.md)。
+
+
+2026-11-07 B1-R2：用户已确认日历 Win+D 留存与 Alt+Tab 隐藏，但无点击两次 Win+D 也无法恢复其他软件，且点击日历上浮，分别保留为阻断缺陷。隔离原型 7 变体只取得原生状态/API 激活证据；框架 bottom 候选未获得输入及双 Win+D 门槛证据，不移植正式代码，不归因于点击取消桌面状态，不做 B2。见 [R2 隔离报告](research/SL-006-B1-R2-RESTORE-ZORDER.md)。
+
+
+2026-11-07 B1-R3：用户确认 R2 bottom 六项实机行为全部通过并明确授权最小移植。按实际分支保留 Progman Owner、禁最小化、Owner 后/show 前 Tauri alwaysOnBottom、show 后 TOOL/清 APP；不叠加 R1 skip-taskbar，退出先解除 bottom 再恢复 Owner/样式/最小化/置顶。请求状态与真实自有 HWND 顺序分开记录。B1 继续 Development / In Review — 等待 B1-R3 正式日历实机验收；不自动继承原型验收，不做 B2/持久化/动态区域，不提交推送或发布。见 [R3 记录](research/SL-006-B1-R3-BOTTOM-INTEGRATION.md)。
+
+
+2026-11-07 B1-R4：用户确认普通模式双 Win+D 正常，R3 桌面无点击第二次不恢复、Win+Shift+M 可恢复，其余桌面行为通过。仅新增独立被动四阶段采样和 A/B/C/D 对照工具；未知辅助窗真实 IsIconic 前不认定 Shell 内部根因，不改正式实现、不发送/拦截按键、不恢复其他应用。精确 HWND/PID 附着，未知阶段输出 null。状态 Development / In Review — Win+D 恢复阻断。见 [R4](research/SL-006-B1-R4-PASSIVE-RESTORE-DIAGNOSIS.md)。
+
+
+2026-11-07 B1-R5：采信并读取 R4 实体键辅助窗 true/2→true/2→false/1；新增用户“退出后仍异常、稍后恢复”时序线索。成功 restore 清快照后 tick 返回，无旧独立超时闭包；失败/重入与原生异步消息仍需实测排除。仅扩展隔离180秒观察、源UTC及单调经过时间、重复按键对和干预标记，不改正式R3，不把观察到较晚成功当纯等待自愈。状态 Development / In Review — Win+D 延迟恢复阻断。见 [R5](research/SL-006-B1-R5-DELAYED-RESTORE.md)。
+
+2026-11-07 B1-R8：用户确认R7 Candidate A六项实体行为通过并授权正式迁移。正式debug宿主改用自己的WS_CHILD/SetParent，Shell宿主按实际类树与DPI校验；旧R3 Owner/bottom保留历史但不再作为正式路径或回退方案。保留同一主WebView、开发门禁、120秒和外部Recover；插件只保存原生确认普通模式的坐标，生命周期失效回普通。正式R8完成自动集成检查，尚不继承原型的产品验收；状态 **Integrated / Pending Physical Acceptance**，SL-006/B1仍Development / In Review。前端全量3项超时如实保留，不降低测试标准。见 [R8集成与集中验收](research/SL-006-B1-R8-CHILD-INTEGRATION.md)。
+
+
+2026-11-13 B1验收收尾：用户确认正式R8六项实机全部通过。SL-006-B1: **Accepted — Physical Acceptance Passed**；Win+D restoration blocker: **Resolved in R8 Child integration**。冻结WS_CHILD + SetParent开发基线，R3 Owner/bottom仅为历史；开发门禁/120秒/Recover继续保留。B2: **Not Started**，父项仍In Review；功能通过不等于全量前端、兼容矩阵或发布验证通过。本轮只准备Git范围，不暂存/commit/push/发布。见 [收尾](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。

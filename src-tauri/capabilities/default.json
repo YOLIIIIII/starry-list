@@ -16,7 +16,6 @@
     "core:window:allow-set-size",
     "core:window:allow-available-monitors",
     "core:window:allow-current-monitor",
-    "window-state:default",
     "dialog:allow-open",
     "dialog:allow-save"
   ]

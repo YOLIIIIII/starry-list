@@ -1,5 +1,13 @@
 # V1.0 验证记录
 
+## 2026-12-07 MAINT-001 与 SL-018-A 最终集成
+
+独立维护：干净安装、完整/生产在线审计0、有效依赖树；TypeScript/ESLint/生产构建、默认前端218/218、Rust37/37/fmt/Clippy、隔离Tauri与原生桌面25组、Vite开发HTTP200通过。最终集成重新安装审计0/0、默认前端226/226、Rust42/42及全部静态/构建通过。
+
+隔离 Windows/WebView2：改期7流程/216布局、长分类18、原桌面25、OS拖动10组/72布局、补水5组/360状态、原生文件及JSON V1/V2异库恢复5组/36空态、毛玻璃失焦12组/最大RGB差0和原生模糊对照通过。快捷字11/12/14px、月份12/13/15px、点击高32/33.5/36.5px。Node16误用与旧桌面样式选择器失败已定位，日志保留；后者仅按控件语义修正并增加日历断言，未改产品代码或超时。历史超时债不擅自关闭。
+
+MAINT-001/SL-018-A Done；正式安装升级用户验收、物理鼠标/真实IME/混合DPI/多屏/Win10/其他GPU/B1实体复验仍未认证。没有访问正式用户库或操作Explorer。远端CI及NSIS必须分别核对最终提交，不能以这里的本地结果冒充；见[最终交付](research/SL-018-A-INTEGRATED-DELIVERY.md)及[安全报告](research/MAINT-001-TOOLCHAIN-SECURITY.md)。
+
 ## 2026-11-13 SL-006-B1 正式实机验收收尾
 
 用户确认R8正式日历六项全部通过：Win+D驻留/第二次恢复、Alt+Tab隐藏、遮挡与点击不浮起、中文IME与任务编辑保存、普通模式恢复及正常关闭。**Accepted — Physical Acceptance Passed**；Win+D restoration blocker: **Resolved in R8 Child integration**。此为用户实体证据，不是本轮自动测试。宿主冻结WS_CHILD + SetParent，B2 Not Started。此前215/218与Explorer/DPI/显示器/1412风险未关闭，不标发布验证全通过。入口及边界见 [VERIFICATION](VERIFICATION.md)、[收尾/提交准备](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。本轮仅文档与静态代码审查，未重跑实体测试或构建。下文按日期保留历史。

@@ -1,8 +1,14 @@
 # Starry List 开发路线图
 
-维护者：yoli。更新日期：2026-11-13（Asia/Shanghai）。[需求池](PRODUCT_BACKLOG.md) 是详细需求与状态的唯一权威来源；本文件展示方向与推荐顺序，不是交付日期或开发授权。
+维护者：yoli。更新日期：2026-12-07（Asia/Shanghai）。[需求池](PRODUCT_BACKLOG.md) 是详细需求与状态的唯一权威来源；本文件展示方向与推荐顺序，不是交付日期或开发授权。
 
-## 2026-11-13 当前：SL-006-B1 正式实机验收通过
+## 2026-12-07 当前：安全维护及快捷改期完成
+
+MAINT-001 与 SL-018-A **Done**。完整/生产依赖审计0；独立维护与最终集成的前端、Rust、原生回归均通过。用户隔离体验验收已完成，正式安装升级尚未执行；Push、对应最终SHA CI、正式配置体验包逐项记录，不等于正式发布。见[最终集成交付](research/SL-018-A-INTEGRATED-DELIVERY.md)及[工程维护](ENGINEERING_MAINTENANCE.md)。
+
+下一阶段 SL-012 仍 P1 / Idea，先做规则/独立实例/例外/幂等/事务与备份设计评审。SL-018 父项跨日期拖动仍 Idea；B1 已验收开发基线、B2 暂停和 SL-023 原型/设计状态不扩大。原始混合研究工作区保留。
+
+## 2026-11-13 历史：SL-006-B1 正式实机验收通过
 
 **SL-006-B1: Accepted — Physical Acceptance Passed**。用户确认R8正式日历六项全部通过；**Win+D restoration blocker: Resolved in R8 Child integration**。正式开发宿主冻结为WS_CHILD + SetParent，R3 Owner/bottom仅留历史；开发门禁、120秒和外部Recover不解除。父项SL-006仍In Review；**B2: Not Started**。全量前端215/218和Explorer/DPI/显示器/1412发布风险仍未关闭；功能验收不等于发布验证。仅准备提交，未暂存、提交或推送。见 [收尾、提交清单与B2入口](research/SL-006-B1-ACCEPTANCE-FINALIZATION.md)。
 

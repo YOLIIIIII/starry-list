@@ -663,10 +663,22 @@ try {
     today,
   );
   await click("取消");
+  // SL-018-A keeps a direct date action in focus rows. Check menu and
+  // inline-title entry semantics separately from the shared button styling.
   assert.equal(
-    await page.locator(".focus-scroll .task-actions-trigger").count(),
+    await page.locator('.focus-scroll [aria-haspopup="menu"]').count(),
     0,
   );
+  assert.equal(
+    await page.locator(".focus-scroll [data-inline-title-trigger]").count(),
+    0,
+  );
+  const directDate = page
+    .locator(".focus-scroll .task-row")
+    .filter({ has: page.getByRole("button", { name: title, exact: true }) })
+    .getByRole("button", { name: "调整日期", exact: true });
+  assert.equal(await directDate.count(), 1);
+  assert.equal(await directDate.isVisible(), true);
   const directDelete = page
     .locator(".focus-scroll .task-row")
     .filter({ has: page.getByRole("button", { name: title, exact: true }) })

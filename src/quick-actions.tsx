@@ -1,3 +1,7 @@
+import type { MoveReceipt } from "./task-move";
+import { format } from "date-fns";
+import { zhCN } from "date-fns/locale";
+import { localDay } from "./domain";
 import {
   forwardRef,
   useEffect,
@@ -366,6 +370,81 @@ export function UndoToast({
         className="toast-close"
         disabled={busy}
         aria-label="关闭通知"
+        onClick={onClose}
+      >
+        <X size={13} />
+      </button>
+    </div>
+  );
+}
+
+export function MoveToast({
+  receipt,
+  onView,
+  onUndo,
+  onClose,
+  suspended,
+}: {
+  receipt: MoveReceipt;
+  onView(): void;
+  onUndo(): Promise<void>;
+  onClose(): void;
+  suspended: boolean;
+}) {
+  const [hover, setHover] = useState(false),
+    [focus, setFocus] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const working = useRef(false);
+  useToastLifetime(hover || focus || busy || !!error || suspended, onClose);
+  return (
+    <div
+      className="toast undo-toast move-toast"
+      role="status"
+      aria-label={`已调整日期 ${receipt.after.title}`}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          setFocus(false);
+      }}
+    >
+      <Check size={15} />
+      <span
+        title={`${receipt.after.title} · ${receipt.after.date}${error ? " · " + error : ""}`}
+      >
+        已移至{" "}
+        {format(localDay(receipt.after.date), "M月d日 · EEE", { locale: zhCN })}
+        <small>{receipt.after.title}</small>
+        {error && <small role="alert">{error}</small>}
+      </span>
+      <button disabled={busy} onClick={onView}>
+        查看
+      </button>
+      <button
+        disabled={busy}
+        onClick={async () => {
+          if (working.current) return;
+          working.current = true;
+          setBusy(true);
+          try {
+            await onUndo();
+            onClose();
+          } catch (e) {
+            setError(e instanceof Error ? e.message : "撤销失败，请重试");
+          } finally {
+            working.current = false;
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? "处理中" : "撤销"}
+      </button>
+      <button
+        className="toast-close"
+        aria-label="关闭改期通知"
+        disabled={busy}
         onClick={onClose}
       >
         <X size={13} />

@@ -1,3 +1,5 @@
+import { DateControl } from "./task-date";
+import type { MoveReceipt } from "./task-move";
 import {
   useEffect,
   useLayoutEffect,
@@ -24,6 +26,7 @@ import {
   Sparkles,
   PencilLine,
   Ellipsis,
+  CalendarDays,
 } from "lucide-react";
 import { taskSchema, type Category, type Task, dayProgress } from "./domain";
 import { store } from "./store";
@@ -355,6 +358,7 @@ export function TaskRow({
   onEdit,
   onDelete,
   actionMode = "menu",
+  onReschedule,
   onQuickEdit,
   inlineEditor,
   dragHandle,
@@ -367,6 +371,7 @@ export function TaskRow({
   onEdit: () => void;
   onDelete: () => void;
   actionMode?: "menu" | "delete";
+  onReschedule?: () => void;
   onQuickEdit?: () => void;
   inlineEditor?: ReactNode;
   dragHandle?: ReactNode;
@@ -444,6 +449,19 @@ export function TaskRow({
           </button>
         </div>
       )}
+      {actionMode === "delete" && onReschedule && (
+        <button
+          className="task-actions-trigger task-date-trigger"
+          aria-label="调整日期"
+          title="调整日期"
+          onClick={(e) => {
+            e.stopPropagation();
+            onReschedule();
+          }}
+        >
+          <CalendarDays size={15} />
+        </button>
+      )}
       {actionMode === "delete" ? (
         <button
           className="task-delete-trigger"
@@ -455,16 +473,23 @@ export function TaskRow({
           <Trash2 size={15} />
         </button>
       ) : (
-        <TaskActions task={task} onEdit={onEdit} onDelete={onDelete} />
+        <TaskActions
+          task={task}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          onReschedule={onReschedule}
+        />
       )}
     </div>
   );
 }
 function TaskActions({
+  onReschedule,
   task,
   onEdit,
   onDelete,
 }: {
+  onReschedule?: () => void;
   task: Task;
   onEdit: () => void;
   onDelete: () => void;
@@ -620,6 +645,18 @@ function TaskActions({
               <PencilLine size={15} />
               编辑任务
             </button>
+            {onReschedule && (
+              <button
+                role="menuitem"
+                onClick={() => {
+                  close();
+                  onReschedule();
+                }}
+              >
+                <CalendarDays size={15} />
+                调整日期
+              </button>
+            )}
             <button
               role="menuitem"
               className="danger"
@@ -698,9 +735,14 @@ export const TaskEditor = forwardRef<
     onDelete: (task: Task) => void;
     onClose: () => void;
     onSaved: () => void;
+    onMoved?: (receipt: MoveReceipt) => void;
   }
->(function TaskEditor({ task, categories, onDelete, onClose, onSaved }, ref) {
+>(function TaskEditor(
+  { task, categories, onDelete, onClose, onSaved, onMoved },
+  ref,
+) {
   const [draft, setDraft] = useState(task);
+  const composing = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -722,6 +764,7 @@ export const TaskEditor = forwardRef<
   const saving = useRef<Promise<boolean> | null>(null);
   async function saveDraft() {
     if (saving.current) return saving.current;
+    if (composing.current) return false;
     if (!dirty) return true;
     const result = taskSchema.safeParse(draft);
     if (!result.success) {
@@ -730,16 +773,23 @@ export const TaskEditor = forwardRef<
     }
     setBusy(true);
     setError(null);
-    const operation = store
-      .patchTask(task.id, {
-        title: draft.title.trim(),
-        description: draft.description,
-        short_label: draft.short_label?.trim() || null,
-        date: draft.date,
-        priority: draft.priority,
-        category_id: draft.category_id,
+    const patch = {
+      title: draft.title.trim(),
+      description: draft.description,
+      short_label: draft.short_label?.trim() || null,
+      date: draft.date,
+      priority: draft.priority,
+      category_id: draft.category_id,
+    };
+    const operation = (
+      draft.date !== task.date
+        ? store.editTask(task.id, patch, task)
+        : store.patchTask(task.id, patch).then(() => null)
+    )
+      .then((receipt) => {
+        if (receipt) onMoved?.(receipt);
+        return true;
       })
-      .then(() => true)
       .catch(() => {
         setError("保存失败，你的输入仍保留在这里。");
         return false;
@@ -773,6 +823,12 @@ export const TaskEditor = forwardRef<
         <section
           className="editor"
           aria-label="任务详情编辑"
+          onCompositionStart={() => {
+            composing.current = true;
+          }}
+          onCompositionEnd={() => {
+            composing.current = false;
+          }}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing) return;
             if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -799,6 +855,11 @@ export const TaskEditor = forwardRef<
                 disabled={busy}
               />
             </label>
+            <DateControl
+              value={draft.date}
+              onChange={(date) => patch({ date })}
+              disabled={busy}
+            />
             <label className="field">
               详细计划
               <textarea
@@ -813,17 +874,6 @@ export const TaskEditor = forwardRef<
               />
             </label>
             <div className="editor-options">
-              <label className="field">
-                任务日期
-                <input
-                  type="date"
-                  min="1900-01-01"
-                  max="9999-12-31"
-                  value={draft.date}
-                  onChange={(e) => patch({ date: e.target.value })}
-                  disabled={busy}
-                />
-              </label>
               <fieldset>
                 <legend>重要程度</legend>
                 <div className="pills">

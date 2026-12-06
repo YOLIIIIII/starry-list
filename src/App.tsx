@@ -1,3 +1,6 @@
+import { RescheduleDialog } from "./task-date";
+import type { MoveReceipt } from "./task-move";
+import { MoveToast } from "./quick-actions";
 import { DesktopHostDebug } from "./desktop-host-debug";
 import { SettingsCenter } from "./settings-center";
 import { WaterCard, WaterSettings } from "./water";
@@ -108,6 +111,32 @@ export default function App() {
   const [agendaSaving, setAgendaSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Task | null>(null);
   const [undos, setUndos] = useState<UndoEntry[]>([]);
+  const [reschedule, setReschedule] = useState<Task | null>(null);
+  const [moves, setMoves] = useState<{ id: string; receipt: MoveReceipt }[]>(
+    [],
+  );
+  function moved(receipt: MoveReceipt) {
+    setMoves((items) => [
+      ...items.filter((x) => x.receipt.after.id !== receipt.after.id),
+      { id: crypto.randomUUID(), receipt },
+    ]);
+    setExpanded(null);
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLButtonElement>(
+          '.view-switch button[aria-pressed="true"]',
+        )
+        ?.focus(),
+    );
+  }
+  function requestReschedule(id: string) {
+    if (drag.source || pending || sortSaving) return;
+    void guard(() => {
+      const current = store.getSnapshot().data.tasks.find((t) => t.id === id);
+      if (current) setReschedule(current);
+    });
+  }
+
   const [inlineId, setInlineId] = useState<string | null>(null);
   const inline = useRef<InlineTitleHandle>(null);
   function addUndo(task: Task, kind: UndoEntry["kind"]) {
@@ -467,7 +496,12 @@ export default function App() {
     selected,
     settings.active_view,
     Boolean(
-      editing || quickDraft?.title.trim() || pending || loading || sortSaving,
+      editing ||
+      reschedule ||
+      quickDraft?.title.trim() ||
+      pending ||
+      loading ||
+      sortSaving,
     ),
     persistOrder,
     setNotice,
@@ -938,6 +972,7 @@ export default function App() {
                           }
                           onOpen={() => openTask(task)}
                           onEdit={() => editTask(task)}
+                          onReschedule={() => requestReschedule(task.id)}
                           onDelete={() => requestDelete(task.id)}
                         />
                       ))}
@@ -1079,6 +1114,7 @@ export default function App() {
                   onMove={(delta) => moveTask(task, delta)}
                   actionMode="delete"
                   onEdit={() => editTask(task)}
+                  onReschedule={() => requestReschedule(task.id)}
                   onDelete={() => requestDelete(task.id)}
                 />
                 {expanded === task.id && (
@@ -1129,6 +1165,7 @@ export default function App() {
           categories={categories}
           onDelete={setDeleteTarget}
           onClose={() => closeEditor()}
+          onMoved={moved}
           onSaved={() => {
             closeEditor(true);
             setNotice("修改已保存");
@@ -1160,15 +1197,35 @@ export default function App() {
         ))}
       </div>
       <NotificationRail
-        count={undos.length + (notice ? 1 : 0)}
-        suspended={Boolean(editing || deleteTarget || settingsOpen || backup)}
+        count={undos.length + moves.length + (notice ? 1 : 0)}
+        suspended={Boolean(
+          editing || reschedule || deleteTarget || settingsOpen || backup,
+        )}
       >
+        {moves.map((entry) => (
+          <MoveToast
+            key={entry.id}
+            receipt={entry.receipt}
+            suspended={Boolean(
+              editing || reschedule || deleteTarget || settingsOpen || backup,
+            )}
+            onView={() => select(entry.receipt.after.date)}
+            onClose={() =>
+              setMoves((items) => items.filter((x) => x.id !== entry.id))
+            }
+            onUndo={async () => {
+              await store.undoMove(entry.receipt);
+              setExpanded(null);
+              setNotice("已撤销日期调整");
+            }}
+          />
+        ))}
         {undos.map((entry) => (
           <UndoToast
             key={entry.id}
             entry={entry}
             suspended={Boolean(
-              editing || deleteTarget || settingsOpen || backup,
+              editing || reschedule || deleteTarget || settingsOpen || backup,
             )}
             onClose={() => closeUndo(entry.id)}
             onUndo={async () => {
@@ -1188,11 +1245,18 @@ export default function App() {
             text={notice}
             onClose={() => setNotice("")}
             suspended={Boolean(
-              editing || deleteTarget || settingsOpen || backup,
+              editing || reschedule || deleteTarget || settingsOpen || backup,
             )}
           />
         )}
       </NotificationRail>
+      {reschedule && (
+        <RescheduleDialog
+          task={reschedule}
+          onClose={() => setReschedule(null)}
+          onMoved={moved}
+        />
+      )}
       {deleteTarget && (
         <Dialog
           title="删除这件任务？"

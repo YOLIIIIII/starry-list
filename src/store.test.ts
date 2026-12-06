@@ -12,6 +12,8 @@ function fixture() {
     settings: defaults,
   };
   const repo: Repository = {
+    reviseTask: vi.fn(async () => null),
+    undoMove: vi.fn(async (r) => r.before),
     saveWater: vi.fn(async () => {}),
     deleteWater: vi.fn(async () => {}),
     load: vi.fn(async () => structuredClone(persisted)),

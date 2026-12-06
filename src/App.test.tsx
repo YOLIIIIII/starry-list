@@ -24,6 +24,16 @@ vi.mock("./platform", () => ({
   windowAction: vi.fn(async () => {}),
   applyFrost: vi.fn(async () => false),
   repository: {
+    reviseTask: vi.fn(async (expected: Task, candidate: Task) => {
+      if (backend.saveWait) await backend.saveWait;
+      if (backend.fail) throw new Error("磁盘错误");
+      const { memoryMove } = await import("./test-move-fixture");
+      return memoryMove(backend.data!, expected, candidate);
+    }),
+    undoMove: vi.fn(async (receipt) => {
+      const { memoryUndo } = await import("./test-move-fixture");
+      return memoryUndo(backend.data!, receipt);
+    }),
     load: vi.fn(async () => structuredClone(backend.data)),
     saveTask: vi.fn(async (task: Task) => {
       if (backend.saveWait) await backend.saveWait;

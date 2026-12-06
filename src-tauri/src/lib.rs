@@ -9,6 +9,7 @@ mod desktop_child;
 mod desktop_host;
 #[cfg(target_os = "windows")]
 mod material;
+mod reschedule;
 use db::{Backup, DayMark, Settings, Snapshot, Task};
 use rusqlite::Connection;
 use std::sync::Mutex;
@@ -197,6 +198,21 @@ fn save_mark(state: State<Database>, date: String, mark: Option<DayMark>) -> Res
     db::save_mark(&*lock(&state)?, &date, mark.as_ref())
 }
 #[tauri::command]
+fn revise_task(
+    state: State<Database>,
+    expected: Task,
+    candidate: Task,
+) -> Result<Option<reschedule::MoveReceipt>, String> {
+    reschedule::revise(&mut *lock(&state)?, &expected, &candidate)
+}
+#[tauri::command]
+fn undo_task_move(
+    state: State<Database>,
+    receipt: reschedule::MoveReceipt,
+) -> Result<Task, String> {
+    reschedule::undo(&mut *lock(&state)?, &receipt)
+}
+#[tauri::command]
 fn reorder_tasks(state: State<Database>, date: String, ids: Vec<String>) -> Result<(), String> {
     db::reorder(&mut *lock(&state)?, &date, &ids)
 }
@@ -351,7 +367,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             window_host, native_transparency, native_frost_supported, native_frost, native_frost_active, load_snapshot, save_water, delete_water, save_task, delete_task, save_settings,
-            save_mark, reorder_tasks, export_backup, read_backup, import_backup
+            save_mark, revise_task, undo_task_move, reorder_tasks, export_backup, read_backup, import_backup
         ])
         .build(context)
         .expect("无法启动星轨日历")

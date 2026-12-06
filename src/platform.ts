@@ -1,3 +1,4 @@
+import type { MoveReceipt } from "./task-move";
 import { isTauri, invoke } from "@tauri-apps/api/core";
 import {
   availableMonitors,
@@ -18,6 +19,8 @@ import {
 } from "./domain";
 import { visibleBounds } from "./window-bounds";
 export interface Repository {
+  reviseTask(expected: Task, candidate: Task): Promise<MoveReceipt | null>;
+  undoMove(receipt: MoveReceipt): Promise<Task>;
   saveWater(entry: WaterEntry): Promise<void>;
   deleteWater(id: string): Promise<void>;
   load(): Promise<Snapshot>;
@@ -31,6 +34,9 @@ export interface Repository {
   importBackup(backup: Backup, replace: boolean): Promise<Snapshot>;
 }
 export const repository: Repository = {
+  reviseTask: (expected, candidate) =>
+    invoke("revise_task", { expected, candidate }),
+  undoMove: (receipt) => invoke("undo_task_move", { receipt }),
   saveWater: (entry) => invoke("save_water", { entry }),
   deleteWater: (id) => invoke("delete_water", { id }),
   load: () => {

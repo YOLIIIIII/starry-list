@@ -3673,3 +3673,230 @@ svg.water-cup {
     padding-block: 4px;
   }
 }
+
+/* SL-018-A: shared date surface inherits material and all three text sizes. */
+.date-control {
+  margin: 8px 0 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(var(--surface-rgb), 0.7);
+  min-width: 0;
+}
+.date-control-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--purple-dark);
+  margin-bottom: 9px;
+}
+.date-control-heading span {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.date-control-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.date-control-input input {
+  min-width: 0;
+  flex: 1;
+  width: 160px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(var(--surface-rgb), 0.8);
+  color: inherit;
+  font: inherit;
+}
+.date-calendar {
+  max-width: 300px;
+  margin: 10px auto 0;
+}
+.date-calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.date-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.date-calendar-grid small {
+  text-align: center;
+  padding: 5px 0;
+  color: var(--muted);
+}
+.date-calendar-grid button {
+  min-width: 0;
+  min-height: 29px;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 9px;
+}
+.date-calendar-grid button.outside {
+  opacity: 0.5;
+}
+.date-calendar-grid button.selected {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple-dark);
+  opacity: 1;
+}
+.date-calendar-grid button:hover:not(:disabled) {
+  border-color: var(--purple);
+}
+.reschedule-dialog {
+  width: min(450px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  overflow: hidden;
+}
+.reschedule-dialog > .dialog-heading {
+  flex-shrink: 0;
+}
+.reschedule-scroll {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 4px;
+  overscroll-behavior: contain;
+}
+.reschedule-title {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  margin: 4px 0 7px;
+}
+.reschedule-original {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin: 0 0 12px;
+}
+.reschedule-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.reschedule-shortcuts button {
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+.reschedule-shortcuts button[aria-pressed="true"] {
+  color: var(--purple-dark);
+  border-color: var(--purple);
+  background: #eee4fa;
+}
+.reschedule-preview {
+  border-left: 3px solid var(--yellow);
+  background: #fff5dc80;
+  padding: 9px 12px;
+  border-radius: 0 9px 9px 0;
+  overflow-wrap: anywhere;
+}
+.reschedule-preview small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.reschedule-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.move-toast span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.move-toast {
+  align-items: center;
+}
+@media (max-width: 500px) {
+  .reschedule-dialog {
+    padding: 12px;
+  }
+  .reader-heading {
+    flex-wrap: wrap;
+  }
+  .reader-heading h3 {
+    flex-basis: 100%;
+  }
+  .move-toast {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .move-toast button {
+    padding-inline: 4px;
+  }
+}
+
+.reschedule-footer .reschedule-preview {
+  margin: 0 0 10px;
+}
+.reschedule-footer .inline-error {
+  max-height: 60px;
+  overflow-y: auto;
+}
+
+/* SL-018-A local readability refinement: keep global/editor type tokens intact. */
+.reschedule-dialog .reschedule-title {
+  font-size: calc(var(--text-ui) + 2px);
+  font-weight: 700;
+}
+.reschedule-dialog .reschedule-original,
+.reschedule-dialog .date-control-heading span {
+  font-size: calc(var(--text-ui) * 0.9 + 1px);
+}
+.reschedule-dialog .date-control-heading strong,
+.reschedule-dialog .date-control-input input,
+.reschedule-dialog .date-calendar-nav strong,
+.reschedule-dialog .reschedule-preview {
+  font-size: calc(var(--text-ui) + 1px);
+}
+.reschedule-dialog .date-calendar-grid button {
+  font-size: calc(var(--text-ui) + 2px);
+}
+.reschedule-dialog .date-calendar-grid small {
+  font-size: calc(var(--text-ui) * 0.833333 + 1px);
+}
+.reschedule-dialog .reschedule-preview small {
+  font-size: calc(var(--text-ui) * 0.833333 + 1px);
+}
+.reschedule-shortcuts button {
+  background: #f3edf9;
+  border: 1px solid #8565b81c;
+  font-weight: 500;
+  padding: 6px 9px;
+}
+.reschedule-shortcuts button:hover:not(:disabled) {
+  background: #eae0f6;
+  border-color: #8565b85c;
+}
+.reschedule-shortcuts button:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.reschedule-shortcuts button[aria-pressed="true"] {
+  background: #e6daf5;
+  border-color: #b49bd0;
+  color: var(--purple-dark);
+}
+.task-date-trigger {
+  background: transparent;
+}
+
+/* Final accepted adjustment: reduce shortcut text only, keep prior line box. */
+.reschedule-dialog .reschedule-shortcuts button {
+  font-size: var(--text-ui);
+  line-height: calc(1.5em + 1.5px);
+}

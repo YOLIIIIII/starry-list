@@ -1,3 +1,4 @@
+import type { MoveReceipt } from "./task-move";
 import { validOrder, orderSignature } from "./task-order";
 import { useSyncExternalStore } from "react";
 import {
@@ -99,6 +100,50 @@ export class AppStore {
       () => ({
         ...this.state.data,
         tasks: this.state.data.tasks.map((t) => (t.id === id ? next : t)),
+      }),
+    );
+  }
+  async editTask(
+    id: string,
+    patch: Partial<Task>,
+    expected?: Task,
+  ): Promise<MoveReceipt | null> {
+    let receipt: MoveReceipt | null = null;
+    await this.write(
+      async () => {
+        const current = this.state.data.tasks.find((t) => t.id === id);
+        if (!current) throw new Error("任务已不存在");
+        if (expected && JSON.stringify(current) !== JSON.stringify(expected))
+          throw new Error("任务已变化，请重新打开后调整日期");
+        const candidate = {
+          ...current,
+          ...patch,
+          id,
+          completed: current.completed,
+          created_at: current.created_at,
+        };
+        if (candidate.date === current.date) throw new Error("日期未变化");
+        receipt = await this.repo.reviseTask(current, candidate);
+        if (!receipt) throw new Error("日期未变化");
+      },
+      () => ({
+        ...this.state.data,
+        tasks: this.state.data.tasks.map((t) =>
+          t.id === id ? receipt!.after : t,
+        ),
+      }),
+    );
+    return receipt;
+  }
+  undoMove(receipt: MoveReceipt) {
+    let task: Task;
+    return this.write(
+      async () => {
+        task = await this.repo.undoMove(receipt);
+      },
+      () => ({
+        ...this.state.data,
+        tasks: this.state.data.tasks.map((t) => (t.id === task.id ? task : t)),
       }),
     );
   }

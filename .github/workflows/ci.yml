@@ -21,6 +21,7 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      - run: npm run audit:deps
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
